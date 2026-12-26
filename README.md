@@ -14,9 +14,16 @@
   </p>
 </div>
 
-| 桌面端首页 | 手机端抽选结果 |
-| --- | --- |
-| ![桌面端首页](docs/preview-desktop.png) | <img src="docs/preview-mobile.png" width="300" alt="手机端抽选结果"> |
+<table>
+  <tr>
+    <th width="70%">桌面端首页</th>
+    <th width="30%">手机端抽选结果</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/preview-desktop.png" width="100%" alt="桌面端首页"></td>
+    <td align="center"><img src="docs/preview-mobile.png" width="100%" alt="手机端抽选结果"></td>
+  </tr>
+</table>
 
 ## 功能
 
