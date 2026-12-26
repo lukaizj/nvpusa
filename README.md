@@ -2,6 +2,8 @@
 
 本地静态 X 创作者档案与「今天冲哪个？」随机抽选工具。
 
+**在线访问**：https://lukaizj.github.io/nvpusa/
+
 | 桌面端首页 | 手机端抽选结果 |
 | --- | --- |
 | ![桌面端首页](docs/preview-desktop.png) | <img src="docs/preview-mobile.png" width="300" alt="手机端抽选结果"> |
