@@ -1,8 +1,18 @@
-# 女菩萨 NVPUSA
-
-本地静态 X 创作者档案与「今天冲哪个？」随机抽选工具。
-
-**在线访问**：https://lukaizj.github.io/nvpusa/
+<div align="center">
+  <h1>女菩萨 NVPUSA</h1>
+  <p><b>本地静态 X 创作者档案与「今天冲哪个？」随机抽选工具</b></p>
+  <p>
+    <a href="https://github.com/lukaizj/nvpusa/stargazers"><img src="https://img.shields.io/github/stars/lukaizj/nvpusa?style=flat-square&label=Stars&color=4fbf6a&labelColor=111110" alt="GitHub Stars"></a>
+    <img src="https://img.shields.io/badge/Creators-1%2C191-4fbf6a?style=flat-square&labelColor=111110" alt="1,191 位创作者">
+    <img src="https://img.shields.io/badge/Online-948%20%E5%9C%A8%E7%BA%BF%20%C2%B7%20327%20%E8%93%9D%E6%A0%87-2a2a28?style=flat-square&labelColor=111110" alt="948 在线 · 327 蓝标">
+    <img src="https://img.shields.io/badge/Status-%E5%9C%A8%E7%BA%BF%E5%8F%AF%E7%94%A8-2a2a28?style=flat-square&labelColor=111110" alt="在线可用">
+  </p>
+  <p>
+    <a href="https://lukaizj.github.io/nvpusa/">
+      <img src="https://img.shields.io/badge/%E7%AB%8B%E5%8D%B3%E4%BD%93%E9%AA%8C-%E6%89%93%E5%BC%80%E5%9C%A8%E7%BA%BF%E6%A1%A3%E6%A1%88%20%E2%86%97-4fbf6a?style=for-the-badge&labelColor=111110" alt="打开在线档案">
+    </a>
+  </p>
+</div>
 
 | 桌面端首页 | 手机端抽选结果 |
 | --- | --- |
