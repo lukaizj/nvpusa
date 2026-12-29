@@ -1,4 +1,16 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
+
+const archiveMeta = JSON.parse(
+  readFileSync(new URL('../public/data/meta.json', import.meta.url), 'utf8'),
+) as { total: number; active: number; graveyard: number };
+const archiveCreators = JSON.parse(
+  readFileSync(new URL('../public/data/creators.json', import.meta.url), 'utf8'),
+) as { status: number; verified: boolean }[];
+const activeVerified = archiveCreators.filter(
+  (item) => item.status === 0 && item.verified,
+).length;
+const comma = (value: number) => value.toLocaleString('zh-CN');
 
 async function openApp(page: Page) {
   await page.context().route('https://x.com/**', (route) =>
@@ -23,8 +35,8 @@ test('loads the archive, searches, filters, sorts, loads more, and resets', asyn
 
   await expect(page).toHaveTitle(/女菩萨 NVPUSA/);
   await expect(page.locator('.creator-card')).toHaveCount(24);
-  await expect(page.locator('.hero__facts')).toContainText('1,191');
-  await expect(page.locator('.site-header__count')).toHaveText('948 位在线');
+  await expect(page.locator('.hero__facts')).toContainText(comma(archiveMeta.total));
+  await expect(page.locator('.site-header__count')).toHaveText(`${comma(archiveMeta.active)} 位在线`);
 
   const search = page.locator('#archive-search');
   await search.fill('Anaimiya');
@@ -42,7 +54,9 @@ test('loads the archive, searches, filters, sorts, loads more, and resets', asyn
   await expect(page.locator('.creator-card')).toHaveCount(24);
 
   await page.locator('.filter-tab').filter({ hasText: '蓝标认证' }).click();
-  await expect(page.locator('.archive__result-copy strong')).toHaveText('翻到 242 位');
+  await expect(page.locator('.archive__result-copy strong')).toHaveText(
+    `翻到 ${comma(activeVerified)} 位`,
+  );
   const verifiedCards = page.locator('.creator-card');
   await expect(verifiedCards).toHaveCount(24);
   for (let i = 0; i < 6; i += 1) {
@@ -50,19 +64,25 @@ test('loads the archive, searches, filters, sorts, loads more, and resets', asyn
   }
 
   await page.locator('.filter-tab').filter({ hasText: '赛博坟场' }).click();
-  await expect(page.locator('.archive__result-copy strong')).toHaveText('翻到 243 位');
+  await expect(page.locator('.archive__result-copy strong')).toHaveText(
+    `翻到 ${comma(archiveMeta.graveyard)} 位`,
+  );
   for (let i = 0; i < 4; i += 1) {
     await expect(verifiedCards.nth(i)).toHaveAttribute('data-status', /[12]/);
   }
 
   await page.locator('.filter-tab').filter({ hasText: '全部在线' }).click();
-  await expect(page.locator('.archive__result-copy strong')).toHaveText('翻到 948 位');
+  await expect(page.locator('.archive__result-copy strong')).toHaveText(
+    `翻到 ${comma(archiveMeta.active)} 位`,
+  );
   await page.locator('#archive-sort').selectOption('popular-desc');
   await expect(page.locator('.creator-card').first()).toHaveAttribute('data-handle', 'Anaimiya');
 
   await page.getByRole('button', { name: /再翻 24 位/ }).click();
   await expect(page.locator('.creator-card')).toHaveCount(48);
-  await expect(page.locator('.archive__more')).toContainText('已翻 48 / 948');
+  await expect(page.locator('.archive__more')).toContainText(
+    `已翻 48 / ${comma(archiveMeta.active)}`,
+  );
 
   await search.fill('zzzz-no-such-creator');
   await expect(page.locator('.archive-empty')).toBeVisible();
@@ -70,7 +90,9 @@ test('loads the archive, searches, filters, sorts, loads more, and resets', asyn
   await page.locator('.archive-empty').getByRole('button', { name: '重置筛选' }).click();
   await expect(search).toHaveValue('');
   await expect(page.locator('.creator-card')).toHaveCount(24);
-  await expect(page.locator('.archive__result-copy strong')).toHaveText('翻到 948 位');
+  await expect(page.locator('.archive__result-copy strong')).toHaveText(
+    `翻到 ${comma(archiveMeta.active)} 位`,
+  );
 });
 
 test('creator card opens a detailed profile dialog and Escape closes it', async ({ page }) => {
@@ -128,7 +150,9 @@ test('picker rolls, lets the user reroll, go back, filter by pool and keyword, t
 
   await page.getByRole('radio', { name: /蓝标认证/ }).click();
   await expect(page.locator('.pick__card-wrap .pick-card')).toHaveCount(0);
-  await expect(page.locator('.pick__pool-chip')).toContainText('候选池 242 位');
+  await expect(page.locator('.pick__pool-chip')).toContainText(
+    `候选池 ${comma(activeVerified)} 位`,
+  );
   await expect(page.locator('.pick__actions--result')).toHaveCount(0);
   await page.getByRole('button', { name: /在这个池子里开摇/ }).click();
   await waitForRolledResult(page);

@@ -186,19 +186,20 @@ describe('shipped archive integrity', () => {
     withAvatars: number;
   };
 
-  it('ships all 1,191 normalized creators and expected counts', () => {
-    expect(creators).toHaveLength(1191);
-    expect(meta.total).toBe(1191);
-    expect(meta.active).toBe(948);
-    expect(meta.graveyard).toBe(243);
-    expect(countFilters(creators)).toMatchObject({
-      all: 948,
-      verified: 242,
-      graveyard: 243,
-      hot: 335,
-      top: 47,
-    });
-    expect(new Set(creators.map((item) => item.handle.toLowerCase())).size).toBe(1191);
+  it('ships a normalized creator archive whose meta counts match the rows', () => {
+    expect(creators).toHaveLength(meta.total);
+    expect(meta.total).toBeGreaterThan(0);
+    const counts = countFilters(creators);
+    expect(counts.all).toBe(meta.active);
+    expect(counts.graveyard).toBe(meta.graveyard);
+    expect(counts.all + counts.graveyard).toBe(meta.total);
+    expect(counts.verified).toBeGreaterThan(0);
+    expect(counts.verified).toBeLessThanOrEqual(counts.all);
+    expect(counts.hot).toBeGreaterThan(0);
+    expect(counts.top).toBeGreaterThan(0);
+    expect(creators.filter((item) => item.cover).length).toBe(meta.withCovers);
+    expect(creators.filter((item) => item.avatar).length).toBe(meta.withAvatars);
+    expect(new Set(creators.map((item) => item.handle.toLowerCase())).size).toBe(creators.length);
   });
 
   it('ships every referenced local avatar and cover file', () => {
@@ -218,8 +219,20 @@ describe('shipped archive integrity', () => {
     }
     expect(avatars).toBe(meta.withAvatars);
     expect(covers).toBe(meta.withCovers);
-    expect(avatars).toBe(1183);
-    expect(covers).toBe(972);
+    expect(avatars).toBeGreaterThan(0);
+    expect(covers).toBeGreaterThan(0);
+  });
+
+  it('builds a full, unique, cover-backed daily sample from the real archive', () => {
+    const deck = dailyDeck(creators, '2026-12-26');
+    expect(deck).toHaveLength(8);
+    expect(new Set(deck.map((item) => item.id)).size).toBe(8);
+    for (const item of deck) {
+      expect(item.status).toBe(0);
+      expect(item.cover).toBeTruthy();
+      expect(item.avatar).toBeTruthy();
+      expect(item.clicks).toBeGreaterThan(0);
+    }
   });
 });
 

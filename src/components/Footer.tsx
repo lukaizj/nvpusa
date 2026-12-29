@@ -8,10 +8,17 @@ export function Footer({ meta }: { meta: ArchiveMeta | null }) {
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 560);
+    const onScroll = () => {
+      const threshold = window.innerWidth <= 820 ? 1400 : 900;
+      setShowTop(window.scrollY > threshold);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   return (

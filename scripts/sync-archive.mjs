@@ -5,7 +5,7 @@
  * archive's public CDN copy is the default source. Override with:
  *   NVPUSA_SOURCE_ARCHIVE=... NVPUSA_SOURCE_MEDIA=... npm run sync:archive
  */
-import { access, mkdir, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -84,6 +84,24 @@ async function main() {
   const archive = await response.json();
   if (!Array.isArray(archive) || archive.length === 0) {
     throw new Error('archive response is not a non-empty array');
+  }
+
+  const previousFile = path.join(PUBLIC, 'data', 'creators.json');
+  let previous = [];
+  try {
+    previous = JSON.parse(await readFile(previousFile, 'utf8'));
+  } catch {
+    // First sync: no previous snapshot to compare against.
+  }
+  if (
+    Array.isArray(previous) &&
+    previous.length > 0 &&
+    archive.length < previous.length * 0.7 &&
+    process.env.NVPUSA_ALLOW_SHRINK !== '1'
+  ) {
+    throw new Error(
+      `archive shrank unexpectedly: ${previous.length} -> ${archive.length}; refusing to overwrite (set NVPUSA_ALLOW_SHRINK=1 to override)`,
+    );
   }
 
   await mkdir(path.join(PUBLIC, 'media', 'avatars'), { recursive: true });
@@ -168,6 +186,17 @@ async function main() {
     withAvatars: creators.filter((item) => item.avatar).length,
     source: 'nv-pu-sa.pages.dev public archive (static snapshot)',
   };
+
+  const previousById = new Map(
+    (Array.isArray(previous) ? previous : []).map((item) => [String(item.id), item]),
+  );
+  const nextIds = new Set(creators.map((item) => item.id));
+  const added = [...nextIds].filter((id) => !previousById.has(id)).length;
+  const removed = [...previousById.keys()].filter((id) => !nextIds.has(id)).length;
+  const changed = creators.filter(
+    (item) => previousById.has(item.id) && JSON.stringify(previousById.get(item.id)) !== JSON.stringify(item),
+  ).length;
+  console.log(`  creators: +${added} -${removed} ~${changed} = ${creators.length}`);
 
   await writeFile(
     path.join(PUBLIC, 'data', 'creators.json'),

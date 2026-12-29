@@ -17,9 +17,9 @@
   --dot: #2e2e2c;
   --fg: #ececea;
   --fg-2: #9b9b98;
-  --fg-3: #757571;
+  --fg-3: #8a8a86;
   --led-on: #4fbf6a;
-  --led-off: #e0483c;
+  --led-off: #f06a5e;
   --accent-tint: rgba(79, 191, 106, 0.28);
 
   --sans: 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'PingFang SC',
@@ -3322,6 +3322,21 @@ kbd {
 
   .creator-modal__inspector {
     padding: 14px 16px 18px;
+  }
+}
+
+@media (max-width: 360px) {
+  .pick__quick {
+    flex-wrap: wrap;
+  }
+
+  .pick__quick-go {
+    flex: 1 1 100%;
+  }
+
+  .pick__quick-again {
+    flex: 1;
+    justify-content: center;
   }
 }
 
