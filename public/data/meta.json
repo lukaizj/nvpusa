@@ -1,9 +1,9 @@
 {
-  "snapshotAt": "2026-12-31T06:12:06.592Z",
+  "snapshotAt": "2027-01-01T06:45:44.211Z",
   "total": 1232,
-  "active": 1014,
-  "verified": 332,
-  "graveyard": 218,
+  "active": 1016,
+  "verified": 331,
+  "graveyard": 216,
   "withCovers": 1010,
   "withAvatars": 1227,
   "source": "nv-pu-sa.pages.dev public archive (static snapshot)"
